@@ -1,0 +1,157 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.footer {
+  background-color: variables.$primary-color;
+  color: #ffffff;
+  padding: 2rem 3rem;
+
+  @include mixins.mobile {
+    padding: 2rem 0rem;
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+
+    @include mixins.mobile {
+      padding: 0rem 2rem;
+    }
+    & {
+      margin: 0 auto;
+      padding: 2rem 3rem;
+    }
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__brand {
+    @include mixins.mobile {
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      grid-column: span 1;
+    }
+  }
+
+  &__info {
+    @include mixins.mobile {
+      display: none;
+    }
+  }
+
+  &__logo {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    flex-direction: row;
+
+    img {
+      max-width: 100%;
+    }
+  }
+
+  &__title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 1);
+  }
+
+  &__subtitle {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 1);
+  }
+
+  &__text {
+    font-size: 18px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 1);
+    max-width: 307px;
+    font-weight: 200;
+
+    @include mixins.mobile {
+      max-width: 100%;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 1rem;
+
+      a {
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.9rem;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  &__bottom {
+    text-align: center;
+    font-size: 0.75rem;
+  }
+}
+
+.foot-desk {
+  display: none;
+
+  @include mixins.mobile {
+    display: block;
+    margin-top: 1rem;
+  }
+}
+
+.grid-information {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.footer__resource {
+  display: none;
+
+  @include mixins.mobile {
+    display: block;
+  }
+}
+
+.footer__socialnet {
+  @include mixins.mobile {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    li {
+      text-align: center;
+    }
+  }
+}
+
+.policy {
+  @include mixins.flex-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  a {
+    color: #ffffff;
+    font-weight: 500;
+    font-size: 0.8rem;
+  }
+}

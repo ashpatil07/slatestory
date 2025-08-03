@@ -1,0 +1,111 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0rem;
+  background-color: white;
+
+  @include mixins.mobile {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  } 
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    @include mixins.mobile {
+      display: none;
+    }
+  }
+
+  &__title {
+    font-weight: 700;
+    font-size: 48px;
+    line-height: 100%;
+    margin-bottom: 0.5rem;
+     @include mixins.mobile {
+     font-size: 35px;
+     margin-bottom: 1rem;
+    }
+  }
+
+  &__subtitle {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    color: variables.$body-color;
+    margin: 5px 0px;
+  }
+
+  &__center {
+    text-align: center;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  &__nav {
+    @include mixins.flex-center;
+
+    a,
+    .dropdown {
+      margin-right: 1rem;
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    &__search {
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+      border: 1px solid rgba(104, 101, 101, 1);
+    }
+  }
+}
+
+.search-bar {
+  position: relative;
+
+  input {
+    padding: 10px 35px 10px 12px;
+    border: 1px solid #686565;
+    border-radius: 4px;
+    font-size: 14px;
+    color: rgb(179, 179, 179);
+    max-width: 85px;
+    @include mixins.mobile {
+      // width: 220px;
+      max-width: 100%;
+    }
+
+    &::placeholder {
+      text-align: right;
+      color: rgba(179, 179, 179, 1);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+    }
+  }
+
+  .icon {
+    position: absolute;
+    right: 10px;
+    top: 56%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #000;
+  }
+}

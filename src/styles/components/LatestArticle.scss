@@ -1,0 +1,248 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.latest-article {
+  margin-bottom: 2rem;
+
+  &__header {
+    @include mixins.flex-between;
+    border-bottom: 1px solid variables.$border-color;
+
+    h2 {
+      color: variables.$primary-color;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      color: variables.$primary-color;
+      font-size: 0.9rem;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__content {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 1rem;
+
+    @include mixins.mobile {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  &__contented {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(1, 1fr);
+    margin-top: 1rem;
+
+    @include mixins.mobile {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  .main-articles {
+    flex: 1;
+    min-width: 300px;
+
+    @include mixins.mobile {
+      min-width: fit-content;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    .category {
+      color: variables.$primary-color;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 0.75rem 0px;
+    }
+
+    .sideHeading {
+      font-weight: 700;
+      color: variables.$body-color;
+      font-size: 1.2rem;
+      margin: 0.5rem 0px;
+     
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      /* Number of lines */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      &:hover {
+        color: variables.$primary-color;
+      }
+    }
+
+
+    .excerpt {
+      margin-top: 0.5rem;
+
+      font-size: 0.95rem;
+    }
+
+    .footerEnded {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: variables.$grey-color;
+      margin-top: 1rem;
+
+      a {
+        color: variables.$primary-color;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  .main-article {
+    flex: 1;
+    min-width: 300px;
+
+    img {
+      width: 100%;
+      height: auto;
+    }
+
+    .category {
+      color: variables.$primary-color;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 0.75rem 0px;
+    }
+
+      .sideHeading {
+        font-weight: 700;
+        color: variables.$body-color;
+        font-size: 1rem;
+        margin: 0.5rem 0px;
+       
+         display: -webkit-box;
+      -webkit-line-clamp: 2;
+      /* Number of lines */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      &:hover{
+        color: variables.$primary-color;
+      }
+      }
+
+    .excerpt {
+      margin-top: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      /* Number of lines */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.95rem;
+    }
+
+    .footerEnded {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: variables.$grey-color;
+      margin-top: 1rem;
+
+      a {
+        color: variables.$primary-color;
+        text-decoration: none;
+        font-weight: 500;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  .side-articles {
+
+    // display: grid;
+    // grid-template-columns: 1fr 1fr;
+
+    // gap: 1.2rem;
+
+    .side-article {
+      img {
+        width: 100%;
+        height: 185px;
+
+        @include mixins.mobile {
+          height: 125px;
+        }
+      }
+
+      .category {
+        color: variables.$primary-color;
+        font-weight: 600;
+        font-size: 0.8rem;
+        margin: 0.75rem 0px;
+      }
+
+      .sideHeading {
+        font-weight: 700;
+        color: variables.$body-color;
+        font-size: 1rem;
+        margin: 0.5rem 0px;
+       
+         display: -webkit-box;
+      -webkit-line-clamp: 2;
+      /* Number of lines */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      &:hover{
+        color: variables.$primary-color;
+      }
+      }
+
+      .excerpt {
+        font-size: 0.85rem;
+ display: -webkit-box;
+      -webkit-line-clamp: 4;
+      /* Number of lines */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-overflow: ellipsis;
+        margin-top: 0.3rem;
+      }
+
+      .footerEnded {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: variables.$grey-color;
+        margin-top: 0.5rem;
+
+        a {
+          color: variables.$primary-color;
+          text-decoration: none;
+          font-weight: 500;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}

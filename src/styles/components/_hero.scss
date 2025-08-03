@@ -1,0 +1,26 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.hero {
+  text-align: center;
+
+  &__image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  &__text {
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    padding: 15px 10px;
+    color: rgba(0, 0, 0, 1);
+  }
+}
+
+.mt-2{
+  margin-top: 2rem;
+}

@@ -1,0 +1,87 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.contact-page {
+  .form-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    @include mixins.mobile {
+      order: 2;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      margin-top: 1rem;
+    }
+
+    input,
+    textarea {
+      margin-top: 0.3rem;
+      margin-bottom: 1rem;
+      padding: 0.5rem;
+      border: none;
+      border-bottom: 1px solid #ccc;
+
+      font-size: 1rem;
+
+      &:focus {
+        outline: none;
+        border-color: variables.$primary-color;
+      }
+    }
+
+    textarea {
+      height: 150px;
+      border: 1px solid #333;
+      border-radius: 2px;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 1rem;
+      width: 100px;
+      padding: 0.5rem 1rem;
+      background-color: variables.$primary-color;
+      color: variables.$background-white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: variables.$primary-color;
+      }
+    }
+  }
+  .image-section {
+    flex: 1;
+
+    img {
+      width: 100%;
+      max-height: 600px;
+      object-fit: cover;
+      @include mixins.mobile {
+         max-height: 250px;
+      }
+    }
+  }
+}
+
+.backToHome {
+  text-align: center;
+  a {
+    text-decoration: none;
+    color: variables.$body-color;
+    font-size: 13px;
+    &:hover {
+      color: variables.$primary-color;
+      text-decoration: underline;
+    }
+  }
+}

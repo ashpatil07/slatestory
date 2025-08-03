@@ -1,0 +1,94 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.newsletter {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+
+  @include mixins.mobile {
+    padding: 1rem;
+  }
+
+  &__title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 3rem;
+
+    @include mixins.mobile {
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+  }
+
+  &__description {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    text-align: left;
+
+    @include mixins.mobile {
+      font-size: 14px;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+  }
+
+  &__form {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+
+    @include mixins.mobile {
+      flex-wrap: wrap;
+    }
+  }
+
+  &__input {
+    padding: 0.75rem;
+    min-width: 550px;
+    border: 1px solid variables.$border-color;
+    border-radius: 4px;
+    font-size: 1rem;
+
+    @include mixins.mobile {
+      min-width: auto;
+    }
+  }
+
+  &__button {
+    padding: 0.75rem 3.5rem;
+    background-color: variables.$primary-color;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      background-color: variables.$primary-color;
+    }
+  }
+
+  &__disclaimer {
+    font-size: 13px;
+    text-align: left;
+    margin: 0 auto;
+
+    @include mixins.mobile {
+      text-align: center;
+    }
+  }
+
+  &__link {
+    color: variables.$primary-color;
+    text-decoration: underline;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+}

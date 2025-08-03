@@ -1,0 +1,40 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.heading-main {
+  max-width: 887px;
+  margin: 0 auto;
+  margin-bottom: 5rem;
+  margin-top: 3rem;
+    @include mixins.mobile {
+        margin-bottom: 2rem;
+        margin-top: 1rem;
+    }
+  h2 {
+    font-weight: 700;
+    font-size: 64px;
+    text-transform: capitalize;
+    margin-bottom: 1.5rem;
+    @include mixins.mobile {
+       font-size: 1.7rem;
+        margin-bottom: 1rem;
+    }
+  }
+
+  p {
+    font-weight: 400;
+    font-size: 16px;
+    margin: 0.8rem 0px;
+  }
+}
+
+.about{
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    @include mixins.mobile {
+      height: 250px;
+    }
+  }
+}

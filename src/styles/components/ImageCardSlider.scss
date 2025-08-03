@@ -1,0 +1,84 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.image-slider-container {
+  position: relative;
+  overflow: visible;
+  margin: 0px 35px;
+  .swiper-slide {
+    height: 300px;
+    object-fit: cover;
+    overflow: hidden;
+  }
+
+  .slide-card {
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    position: relative;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+
+      h3 {
+        color: variables.$background-white;
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+      }
+
+      p {
+        color: #ccc;
+        font-size: 0.7rem;
+      }
+    }
+  }
+
+  .custom-nav-button {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    z-index: 50;
+    cursor: pointer;
+
+
+    &.custom-prev {
+      left: -50px;
+    }
+
+    &.custom-next {
+      right: -50px;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    height: 13px;
+    width: 13px;
+    background-color: variables.$primary-color;
+    opacity: 0.5;
+
+    &-active {
+      opacity: 1;
+    }
+  }
+}
+.swiper-pagination {
+  position: relative !important;
+  margin-top: 30px;
+}
+
+.swiper-button-prev {
+  left: -10px;
+}
+
+.swiper-button-next {
+  right: -10px;
+}

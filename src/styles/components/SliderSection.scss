@@ -1,0 +1,89 @@
+@use "../abstracts/variables" as variables;
+@use "../abstracts/mixins" as mixins;
+
+.slider-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 2rem;
+
+  // Desktop layout
+  flex-direction: row;
+
+  .nav-info {
+    width: 200px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    &.prev {
+      text-align: left;
+    }
+    &.next {
+      text-align: right;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    strong {
+      display: block;
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    .arrow {
+      font-size: 1.5rem;
+      color: variables.$primary-color;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+  }
+
+  .custom-swiper {
+    flex: 1;
+
+    .swiper-slide {
+      display: flex;
+      justify-content: center;
+    }
+
+    .main-text {
+      background-color: variables.$primary-color;
+      color: variables.$background-white;
+      padding: 2rem;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .swiper-button-prev,
+    .swiper-button-next {
+      display: none;
+    }
+  }
+
+  // Mobile layout
+  @media (max-width: 768px) {
+    flex-direction: column;
+    padding: 1rem;
+
+    .nav-info {
+      width: 100%;
+      margin-top: 1rem;
+
+      .arrow {
+        font-size: 2rem;
+      }
+    }
+
+    .custom-swiper {
+      width: 100%;
+
+      .main-text {
+        padding: 1.5rem;
+        font-size: 1rem;
+      }
+    }
+  }
+}
